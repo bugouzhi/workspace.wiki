@@ -8,6 +8,7 @@ The basic structure for the M-SPLIT code is pretty simple.  There are only three
 *  Utils package contain various utility method for processing string/file I/O etc...
 
 II. SpectrumLib and related class
+
   The core methods of M-SPLIT package is stored in SpectrumLib class, which represents a spectral library of peptides.  The spectrum in the library are indexed by their peptide sequence for retrieving.  It also contains all the methods that are used for spectral-library searches. The core algorithm is in the method searchAndBoundLib, it implements a branch-and-bound type of method to search the quadratic space efficiently.  Other relevant functions such as creating mixture spectrum and calculating similarity between spectra are stored in Spectrum class.
 
 
