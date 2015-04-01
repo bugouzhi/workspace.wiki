@@ -7,9 +7,13 @@ The basic structure for the M-SPLIT code is pretty simple.  There are only three
 *  Spectrum package contains the basic data structure that represent a spectrum and other related components (e.g Peak, Peptide, Protein etc...)
 *  Utils package contain various utility method for processing string/file I/O etc...
 
-II. SpectrumLib and related class
-
-  The core methods of M-SPLIT package is stored in SpectrumLib class, which represents a spectral library of peptides.  The spectrum in the library are indexed by their peptide sequence for retrieving.  It also contains all the methods that are used for spectral-library searches. The core algorithm is in the method searchAndBoundLib, it implements a branch-and-bound type of method to search the quadratic space efficiently.  Other relevant functions such as creating mixture spectrum and calculating similarity between spectra are stored in Spectrum class.
+II. Important classes
+  * SpectrumLib
+  The core methods of M-SPLIT package is stored in SpectrumLib class, which represents a spectral library of peptides.  The spectrum in the library are indexed by their peptide sequence for for convinient retrieval.  It also contains all the methods that are used for spectral-library searches. The core algorithm is in the method searchAndBoundLib, it implements a branch-and-bound type of method to search the quadratic space efficiently.  
+   *Spectrum 
+   This class contain all relevant methods that deal with a spectrum: e.g. creating mixture spectrum; calculating similarity between spectra; various filtering methods; as well as various statistics for the spectrum
+   * CandidateSpectrumGenerator
+   This class is used for efficient searching of the library.  It first index the spectral library by the parentmass and then stored the library in an random-access-file.  During search, the main method in M-SPLIT will call on this class to extract only candidate spectra within mass tolerance.  The class keep a "cache" of candidates library spectra in memory.  Therefore if multiple query to the classes are in certain increasing/decreasing order, it will avoid redundant I/O and increase efficiency.
 
 
  
