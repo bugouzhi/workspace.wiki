@@ -19,3 +19,6 @@ The code for MSPLIT-DIA is stored in the folder MS.  This is folder generally co
 * RTAligner
   This class contain methods that align the RT space between a set of reference peptides (e.g library peptides) and another sets (e.g. query).  Currently it implements a linear regression methods to calculate a optimal linear transform between the two retention-time space
 
+* Spectrum
+  The basic internal data structure to represent a spectrum.  It contains all relevant methods that process a spectrum.
+
