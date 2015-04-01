@@ -1,4 +1,4 @@
-**Introduction:
+*Introduction:*
 This repository contain several tools to analyze MS/MS spectra. They are largely separated into two categories:
 
 1) Tools to analyze multiplexed or mixture MS/MS spectra -- spectra that contains more than one peptides. The tools are:
