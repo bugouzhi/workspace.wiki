@@ -5,7 +5,7 @@ The code for MSPLIT-DIA is stored in the folder MS.  This is folder generally co
   This class is the main entry point of MSPLIT-DIA algorithm.  It contain all the different search methods for searching DIA data.  It is also responsible for setting up all the appropriate parameters for the algorithms.  Some are inputs from users (e.g mass tolerance), others are determined from the data (e.g. SWATH cycle).  
 
 * ConsensusSpectrumReader
-  The name is slightly misleading since it was originally created to read multiple consecutive spectra from DIA data and use the consensus information to increase signal-to-noise ratio.  It later was expanded to also contain various methods that compute retention-time correlation of peaks and several  other statistics that utilizes the retention-time aspects of DIA data.
+  The name is slightly misleading since it was originally created to read multiple consecutive spectra from DIA data and use the consensus information to increase signal-to-noise ratio.  It was later expanded to also contain various methods that compute retention-time correlation of peaks and several  other statistics that utilizes the retention-time aspects of DIA data.
 
 * SWATHStatistics
   This class contain various method to calculate statistics about DIA data and also their similarity matches to library spectra.   
