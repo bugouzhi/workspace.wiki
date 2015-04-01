@@ -9,6 +9,6 @@ This repository contain several tools to analyze MS/MS spectra. They are largely
                  (or potentially other database search tools for mixture spectra)
 
 2)  Tools to analyzed MS/MS spectra from linked peptides.  There are two tools:
-    Specialize -- a tool for identifying peptides with complex PTMs.  It was originally designed for identifying                    SUMOyldated peptides, but can be train to identify others such as Ubiquitynlated peptides
-    MXDB -- a tool for identifying cross-linked peptides.  These can be naturally-occured (e.g. disulfided-bridges peptides) or induced by adding chemical cross-linkers to the sample (e.g. BS3)
+     * Specialize -- a tool for identifying peptides with complex PTMs.  It was originally designed for identifying SUMOyldated peptides, but can be train to identify others such as Ubiquitynlated peptides
+     * MXDB -- a tool for identifying cross-linked peptides.  These can be naturally-occured (e.g. disulfided-bridges peptides) or induced by adding chemical cross-linkers to the sample (e.g. BS3)
 
