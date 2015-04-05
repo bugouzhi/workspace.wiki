@@ -1,5 +1,5 @@
 MixDB guide
-MixDB is a database search tool to search for mixture spectra.  It is similar to M-SPLIT, but rather than searching a spectral library it search a sequence database.  Therefore many of the codes are based on those from M-SPLIT and extending to "Theoretical Spectrum" for peptide sequences. It is in the project folder MixDB.  Note that this folder contains many packages from MSGFDB but for legacy reasons and most purposes of using MixDB you can ignore them.  We mainly just use the sequences and suffixtree packages for MixDB.    
+MixDB is a database search tool to search for mixture spectra.  It is similar to M-SPLIT, but rather than searching a spectral library it search a sequence database.  Therefore many of the codes are based on those from M-SPLIT and extending to "Theoretical Spectrum" for peptide sequences. It is in the project folder MixDB.  Note that this folder contains many packages from MSGFDB but for development reasons and for most purposes of using MixDB you can ignore them.  We mainly just use the sequences and suffixtree packages for MixDB.    
 
 Important classes
 1) Generating theoretical spectrum
