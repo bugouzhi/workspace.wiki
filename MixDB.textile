@@ -4,14 +4,16 @@ MixDB is a database search tool to search for mixture spectra.  It is similar to
 Important classes
 1) Generating theoretical spectrum
 * Peptide
+  This class represent a peptide.  It contain methods to calculate various properties of a peptide such as precursor mass etc.  Peptides can also carry post-translational modifications (PTMs). The peptide class is to give annotation to an observed MS/MS spectrum. 
 
 * TheoreticalSpectrum
+  This class is the core classes that differetiates MixDB from library search tools M-SPLIT.  It generates a theoretical spectrum for a peptide.  A theoretical spectrum is consist of a list of peaks correspond to theoretical fragment ions, the peak has masses but has no predicted intensity.  The element of a theoretical spectrum is LabelledPeak object instead of Peak objects used in regular spectrum.  LabelledPeak contains all the information about the theoretical ions (e.g. type, charge) that generates the peak.  In general TheoreticalSpectrum class also contains various utility methods to calculate how good a peptide is matched to a observed spectrum (e.g. percent explained intensity, number of b/y ion matches etc.)
 
 * CandidateSpectrumLibFacory
+  This class digest a fasta file in silico to generate a set of candidate peptides and then a set of theoretical spectra for those peptides.  It index these theoreticalspectra by parentmass for efficient retrieval during database search.
 
 2) Scoring peptide to spectrum
-
-* LabelledPeak
+  In addition to generate Theoretical spectrum, the most important part of a database search tool is a scoring function that score a peptide-spectrum-matches (PSMs).  Since in this framework a peptide is transformed into a theoretical spectrum, the scoring function in MixDB compare TheoreticalSpectrum to Spectrum Matches. In general the framework for scoring is done by a Scorer which compare two spectrum.  Then one can design various different Scorer to handle different type of searches (e.g a similarity base score for matching two real spectra and another scorer that compare peptide to spectrum, or a "mixture" scorer that has the knowledge of two peptide co-fragmenting in the spectrum and score two peptides against an observed spectrum). 
 
 * PeakScoreLearner
 
