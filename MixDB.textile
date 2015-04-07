@@ -1,13 +1,14 @@
 MixDB guide
 MixDB is a database search tool to search for mixture spectra.  It is similar to M-SPLIT, but rather than searching a spectral library it search a sequence database.  Therefore many of the codes are based on those from M-SPLIT and extending to "Theoretical Spectrum" for peptide sequences. It is in the project folder MixDB.  Note that this folder contains many packages from MSGFDB but for development reasons and for most purposes of using MixDB you can ignore them.  We mainly just use the sequences and suffixtree packages for MixDB.    
 
-Important classes
-1) Generating theoretical spectrum
+Important aspects
+1) Generating theoretical spectrum 
+   The key difference between library search and database search is that in the former we compare spectrum to spectrum and in the latter we match a peptide sequence to a spectrum.  MixDB uses the same overall framework as M-SPLIT, and view database search as using TheoreticalSpectrum of a peptide to do the search instead of observed spectra in the library.  Therefore the first step in MixDB is to generate TheoreticalSpectrum for peptides. Below we outline the important classes for this:
 * Peptide
-  This class represent a peptide.  It contain methods to calculate various properties of a peptide such as precursor mass etc.  Peptides can also carry post-translational modifications (PTMs). The peptide class is to give annotation to an observed MS/MS spectrum. 
+  This class represents a peptide.  It contains methods to calculate various properties of a peptide such as precursor mass, charge etc.  Peptides can also carry post-translational modifications (PTMs). The peptide class is used to give annotation to an observed MS/MS spectrum. 
 
 * TheoreticalSpectrum
-  This class is the core classes that differetiates MixDB from library search tools M-SPLIT.  It generates a theoretical spectrum for a peptide.  A theoretical spectrum is consist of a list of peaks correspond to theoretical fragment ions, the peak has masses but has no predicted intensity.  The element of a theoretical spectrum is LabelledPeak object instead of Peak objects used in regular spectrum.  LabelledPeak contains all the information about the theoretical ions (e.g. type, charge) that generates the peak.  In general TheoreticalSpectrum class also contains various utility methods to calculate how good a peptide is matched to a observed spectrum (e.g. percent explained intensity, number of b/y ion matches etc.)
+  This class is the core class that generates a theoretical spectrum for a peptide.  A theoretical spectrum is consist of a list of peaks correspond to theoretical fragment ions, the peak has masses but has no predicted intensity.  The element of a theoretical spectrum is LabelledPeak object instead of Peak objects used in regular spectrum.  LabelledPeak contains all the information about the theoretical ions (e.g. type, charge) that generates the peak.  In general TheoreticalSpectrum class also contains various utility methods to calculate how good a peptide is matched to a observed spectrum (e.g. percent explained intensity, number of b/y ion matches etc.)
 
 * CandidateSpectrumLibFacory
   This class digest a fasta file in silico to generate a set of candidate peptides and then a set of theoretical spectra for those peptides.  It index these theoreticalspectra by parentmass for efficient retrieval during database search.
