@@ -1,0 +1,2 @@
+MXDB
+MXDB is a tool use for searching cross-linked peptide.  This package extends MixDB by extending the scoring model for linked peptides and extends Specialize by extending the search procedure to efficiently searching for a pair of peptide matches instead of a single peptide-spectrum match
