@@ -19,7 +19,7 @@ They are in the package mixdb.
   In addition to generate Theoretical spectrum, the most important part of a database search tool is a scoring function that score a peptide-spectrum-matches (PSMs).  Since in our framework a peptide is first transformed into a theoretical spectrum, the scoring function in MixDB compare TheoreticalSpectrum to Spectrum Matches. In general the framework for scoring is done by a SpectrumComparator which as the name suggest compare two spectrum.  One can plugin different kind of Comparator to handle different type of searches (e.g a similarity base comparator for matching two real spectra and another comparator that compare peptide to spectrum, or a "mixture spectrum" comparator that has the knowledge of two peptide co-fragmenting in the spectrum and score two peptides against an observed spectrum). 
 In general the comparator between a theoretical spectrum and a real spectrum has two components:
 
-1) a peak scorer that scores a therotical fragment ion to observed peaks. A peak scorer is usually name a ScoreLearner, because it also usually learn from a set of training data, the probabilistic scoring models. 
+i) a peak scorer that scores a therotical fragment ion to observed peaks. A peak scorer is usually name a ScoreLearner, because it also usually learn from a set of training data, the probabilistic scoring models. 
 
 * PeakScoreLearner  - the simplest kind of peak scorer, just learn the frequency of each ion type
 
@@ -27,7 +27,13 @@ In general the comparator between a theoretical spectrum and a real spectrum has
 
 * MixturePeakScoreLearner - this scorer extends the model to mixture spectru.  It contain two models one for scoring peaks for high-abundance peptides and another for scoring peaks from the low abundance peptides
 
- 2) A spectrum/peptide scorer that combine the score for each peak into a total score for a peptides-spectrum-match
+ ii) The second component to scoring function is a spectrum/peptide scorer that combine the score for each peak into a total score for a peptides-spectrum-match
 
-* SimpleProbabilisticScorer
+* SimpleProbabilisticScorer - the simplest peptide-spectrum-match scorer, it simplest sum up the score for all the peaks while do some bookeeping to make sure not multiple theoretical fragment ion are assigned to the same peaks
 
+
+* ArraySpectrumComparator - the original scoring function for mixdb was written base on the object models described above. However later it was learned that the speed for the above model is not optimal.  We have to deal with too many objects and the scoring is not efficient.  The ArraySpectrum and ArraySpectrumComparator was later added as an additional layer such that the actual scoring of spectra are done using these objects, which represent the spectrum as arrays and thus can be access and traverse very fast.  
+
+3) Filtering search results
+After database search, MixDB used a support vector machine (SVM) modesl to classify the PSMs and separate true from false matches.  We also need to extends the Target/Decoy Approach for mixture spectra to filter our results by enforcing a desirable FDR.  The classification task was done using the MixutreSVMClassify class using an external library called svmlight. Please see Dr. Thorsten Joachims page for detail: http://svmlight.joachims.org/
+The TDA was performed using MixtureTDA class
