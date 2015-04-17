@@ -1,5 +1,5 @@
 MSPLIT-DIA Guide
-The code for MSPLIT-DIA is stored in the folder MS.  This is folder generally contain the latest development of all analysis scripts, tools, methods for various projects.  Therefore there are many classes in this folder.  Below we outline the core class that are important for the MSPLIT-DIA algorithms.
+The code for MSPLIT-DIA is stored in the folder "MS":https://github.com/bugouzhi/workspace/tree/master/MS/src.  This is folder generally contain the latest development of all analysis scripts, tools, methods for various projects.  Therefore there are many classes in this folder.  Below we outline the core class that are important for the MSPLIT-DIA algorithms.
 
 * SWATHMSPLITSearch
   This class is the main entry point of MSPLIT-DIA algorithm.  It contain all the different search methods for searching DIA data.  It is also responsible for setting up all the appropriate parameters for the algorithms.  Some are inputs from users (e.g mass tolerance), others are determined from the data (e.g. SWATH cycle).  
