@@ -15,4 +15,4 @@ This repository contain several tools to analyze MS/MS spectra. In general the r
 
 3) Other tools
 
-There are also various other tools that does not really fall into the category of the tools mentioned above.  We will described them separately
+There are also various other tools that does not really fall into the category of the six major tools mentioned above.  We will briefly described them here.
