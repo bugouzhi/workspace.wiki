@@ -1,5 +1,5 @@
 MixGF Guide
-MixGF computes the spectral probability of a pair of peptides match to a spectrum using the generating function approach used in msgfdb, but extending to the two-peptide case.  It is stored in the MS project page as it is one of latest development in the area. There are only two major classes that are needed for computing mixgf:
+MixGF computes the spectral probability of a pair of peptides match to a spectrum using the generating function approach used in msgfdb, but extending to the two-peptide case.  It is stored in the MS project page as it is one of latest development in the area. Briefly, there are three core classes that are needed for computing mixgf:
 
 1) PRMSpectrum 
 This converted a raw spectrum to likelihood score based version of the spectrum using a particular scoring models (see MixDB).  Basically each position in the PRM spectrum is a score that tell you how likely is a peptide with that prefix generates the observed spectrum.  
