@@ -5,7 +5,7 @@ Specialize is a tool for identifying peptides with complex PTM.  Currently the c
 
 * PTM - This class is the data model for the PTM.  It also contain various utility methods of modifying a peptide object to add PTMs on the peptides
 
-* TheoreticalSpectrum and LabelledPeaks  - For linked peptides since we want to differentiate between linked fragments (i.e. fragment ions that carries the linked fragments) v.s. unlinked fragments (i.e the regular fragment ion seen in conventional linear peptides).  In this package the Theoreteical class and labelledPeaks class contain additional methods that tells whether a peaks is from a linked fragments or not 
+* TheoreticalSpectrum and LabelledPeaks  - For linked peptides since we want to differentiate between linked fragments (i.e. fragment ions that carries the linked fragments) v.s. unlinked fragments (i.e the regular fragment ion seen in conventional linear peptides).  In this package the Theoreteical class and labelledPeaks class contain additional methods that tells whether a peaks is from a linked fragments or not. 
 
 
 * LinkedPeptidePeakScoreLearner - This class learns the score models for linked peptide (see MixDB for a description of the general framework of scoring function and learning the parameters).  It extends MixDB scoring models by introducing different models for linked fragments (see above) vs. unlinked fragments.  
