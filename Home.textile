@@ -13,6 +13,6 @@ This repository contain several tools to analyze MS/MS spectra. In general the r
      * "MXDB":https://github.com/bugouzhi/workspace/wiki/MXDB/ -- a tool for identifying cross-linked peptides.  These can be naturally-occured (e.g. disulfided-bridges peptides) or induced by adding chemical cross-linkers to the sample (e.g. BS3)
 
 
-3) Other tools
+3) "Other tools":https://github.com/bugouzhi/workspace/wiki/Other-tools
 
 There are also various other tools that does not really fall into the category of the six major tools mentioned above.  We will briefly described them here.
