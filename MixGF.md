@@ -6,7 +6,7 @@ This converted a raw spectrum to likelihood score based version of the spectrum 
 
 
 2) MXGF 
-This class operates on the PRMSpectrum and compute three probability (i.e. single, joint and conditional probabilities) that evaluate the statistical significance of peptide/peptide spectrum matches.
+This class operates on the PRMSpectrum and compute three spectral probability (i.e. single, joint and conditional probabilities) that evaluate the statistical significance of peptide/peptide spectrum matches using a dynammic programming approaches.
 
 
 3) MXGFe
