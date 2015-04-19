@@ -4,7 +4,7 @@ I. Basics
 The codes for M-SPLIT is stored in the project folder M-SPLIT.  It is separated from other tools.
 The basic structure for the M-SPLIT code is pretty simple.  There are  three packages:
 * I/O package which contain classes that deal with parsing spectral files and also writing them.
-*  Spectrum package contains the basic data structure that represent a spectrum and other related components (e.g Peak, Peptide, Protein etc...)
+*  Spectrum package contains the basic data structure that represent a spectrum and other related data (e.g Peak, Peptide, Sequence etc...)
 *  Utils package contain various utility method for processing string/file I/O etc...
 
 II. Important classes
