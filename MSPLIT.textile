@@ -14,6 +14,12 @@ II. Important classes
    This class contain all relevant methods that deal with a spectrum: e.g. creating mixture spectrum; calculating similarity between spectra; various filtering methods; as well as various statistics for the spectrum
    * CandidateSpectrumGenerator
    This class is used for efficient searching of the library.  It first index the spectral library by the parentmass and then stored the library in an random-access-file.  During search, the main method in M-SPLIT will call on this class to extract only candidate spectra within mass tolerance.  The class keep a "cache" of candidates library spectra in memory.  Therefore if multiple query to the classes are in certain increasing/decreasing order, it will avoid redundant I/O and increase efficiency.
+   * MixtureSVMClassify
+     This class contain methods that Support Vector Machines (SVM) to classify the matches to search result from M-SPLIT.  It used multiple features to evaluate the matches and separate true matches from false ones.
+   * MixtureTDA
+     This class contain methods that use a target/decoy approach for calculating FDR for mixture matches.
+
+
 
 
  
