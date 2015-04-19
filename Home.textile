@@ -2,7 +2,9 @@
 This repository contain several tools to analyze MS/MS spectra. In general the repository are organized such that the latest development of methods/scripts/algorithms are stored in the MS project folder.  Tools that have been released are stored in their own separate project folders.  The tools are largely separated into two categories:
 
 1) Tools to analyze multiplexed or mixture MS/MS spectra -- spectra that contains more than one peptides. The tools are:
-      * "MSPLIT":https://github.com/bugouzhi/workspace/wiki/MSPLIT -- a spectral library search method for identifying multiplexed MS/MS spectra with up to two peptides in DDA data;  "MSPLIT_DIA":https://github.com/bugouzhi/workspace/wiki/MSPLIT_DIA  -- a spectral library search method for identifying multiplexed spectra in DIA data
+      * "MSPLIT":https://github.com/bugouzhi/workspace/wiki/MSPLIT -- a spectral library search method for identifying multiplexed MS/MS spectra with up to two peptides in DDA data;  
+
+         "MSPLIT_DIA":https://github.com/bugouzhi/workspace/wiki/MSPLIT_DIA  -- a spectral library search method   for identifying multiplexed spectra in DIA data
 
       * "MixDB":https://github.com/bugouzhi/workspace/wiki/MixDB-- a database search method for identifying multiplexed MS/MS spectra
       * "MixGF":https://github.com/bugouzhi/workspace/wiki/MixGF -- computing statistical significance for Peptide/peptide-spectrum-matches (PPSMs) return by MixDB 
