@@ -7,8 +7,7 @@ This repository contain several tools to analyze MS/MS spectra. In general the r
 * "MSPLIT_DIA":https://github.com/bugouzhi/workspace/wiki/MSPLIT_DIA: an extension of MSPLIT for identifying multiplexed spectra in DIA data
 
       * "MixDB":https://github.com/bugouzhi/workspace/wiki/MixDB-- a database search method for identifying multiplexed MS/MS spectra
-      * "MixGF":https://github.com/bugouzhi/workspace/wiki/MixGF -- computing statistical significance for Peptide/peptide-spectrum-matches (PPSMs) return by MixDB 
-                 (or potentially other database search tools for mixture spectra)
+      * "MixGF":https://github.com/bugouzhi/workspace/wiki/MixGF -- computing statistical significance for peptide spectrum matches for multiplexed spectra
 
 2)  Tools to analyzed MS/MS spectra from linked peptides.  There are two tools:
      * "Specialize":https://github.com/bugouzhi/workspace/wiki/Specialize -- a tool for identifying peptides with complex PTMs.  It was originally designed for identifying SUMOyldated peptides, but can be train to identify others such as ubiquitynlated peptides
