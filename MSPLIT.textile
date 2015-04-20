@@ -7,7 +7,7 @@ The basic structure for the M-SPLIT code is pretty simple.  There are  three pac
 *  Spectrum package contains the basic data structure that represent a spectrum and other related data (e.g Peak, Peptide, Sequence etc...)
 *  Utils package contain various utility method for processing string/file I/O etc...
 
-The full "javadocs for the tools are here":http://bugouzhi.github.io/msplit_doc/ , below we outline some important classes for the tool.
+The full "javadocs for the tool are here":http://bugouzhi.github.io/msplit_doc/ , below we outline some important classes for the tool.
 
 II. Important classes
   * SpectrumLib
