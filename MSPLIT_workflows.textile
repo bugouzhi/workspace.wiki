@@ -18,7 +18,7 @@ The msplit workflow is relatively simple it has the following six steps:
   4: Search query spectra against library
    action: msplit
    input: spec - query spectra;  params - the parameter files; indexLib - the indexed spectral library;
-   output: MsplitOut - search results 
+   output: MsplitOut - search results
 
   5. Perform SVM classification of matches from search
   action: MSPLITFilter
