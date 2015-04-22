@@ -20,12 +20,12 @@ The msplit workflow is relatively simple it has the following six steps:
    input: spec = query spectra;  params = the parameter files; indexLib = the indexed spectral library;
    output: MsplitOut = search results
 
-  5. Perform SVM classification of matches from search
+  5: Perform SVM classification of matches from search
   action: MSPLITFilter
   input: search result from msplit
   output: search result with svm scores added
 
-  6. FDR filter using TDA
+  6: FDR filter using TDA
   action: filterResult
   input: msplit results after SVM classification
   output: Filtered results 
