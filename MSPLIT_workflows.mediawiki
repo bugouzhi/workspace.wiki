@@ -39,8 +39,8 @@ MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for
    input: speclibs = the directory contain all spectral libraries
    output: mergedLib = a combined mgf for all the spectral libraries
 
-   2. Merge fasta files into a combined fasta files.  
-   
+2. Merge fasta files into a combined fasta files.  
+   For MSPLIT-DIA, a fasta file contain the proteome where the data is from is needed, since for subsequent steps we need to map the identified peptides to their parent proteins and determined whether the mapping is unique or not.
      action: mergeSequence
      input: seqdb = a directory contain fasta files
      output: mergedSequence = merged fata file
