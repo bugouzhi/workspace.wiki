@@ -15,17 +15,17 @@ The msplit workflow is relatively simple it has the following six steps:
  input: the combined spectral library
  output: indexed library file
  
-  4. Search query spectra against library
+ 4. Search query spectra against library
    action: msplit
    input: spec = query spectra;  params = the parameter files; indexLib = the indexed spectral library;
    output: MsplitOut = search results
 
-  5. Perform SVM classification of matches from search
+ 5. Perform SVM classification of matches from search
   action: MSPLITFilter
   input: search result from msplit
   output: search result with svm scores added
 
-  6. FDR filter using TDA
+ 6. FDR filter using TDA
   action: filterResult
   input: msplit results after SVM classification
   output: Filtered results 
@@ -38,7 +38,7 @@ MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for
    input: speclibs = the directory contain all spectral libraries
    output: mergedLib = a combined mgf for all the spectral libraries
  
- 2. Merge fasta files into a combined fasta files 
+  2. Merge fasta files into a combined fasta files 
    action: mergeSequence
    input: seqdb = a directory contain fasta files
    output: mergedSequence = merged fata file
