@@ -30,8 +30,6 @@ The msplit workflow is relatively simple it has the following six steps:
   input: msplit results after SVM classification
   output: Filtered results 
 
-  
-
 2) MSPLIT - DIA
 MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for quantifiation.
 
@@ -50,12 +48,12 @@ MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for
      input: specs = query spectra; params = parameters; mergedLib = the combined spectral library file;
      output: MsplitOut = the search result output
 
-   4. Filter the search result using a TDA approach and enforcing a FDR
+  4. Filter the search result using a TDA approach and enforcing a FDR
       action: SWATHMSPLITFIlter
       input: MsplitOut = the search result output from SWATHMSPLIT
       output: filteredResult = the filtered search result after enforcing certain FDR
 
-   5. Produce quantification for identified proteins.  MSPLIT-DIA will generate quantifiaiton information in the form of spectral count for SAINTInput.  It will also generates input assay libraries for targeted tools (e.g. PeakView)
+  5. Produce quantification for identified proteins.  MSPLIT-DIA will generate quantifiaiton information in the form of spectral count for SAINTInput.  It will also generates input assay libraries for targeted tools (e.g. PeakView)
       action = SWATHWQuant
       input: filtered result = filtered results from MSPLIT-DIA
       output: quantExport = a folder for output files for quantification; depending on which export options is turn on, the output files for different export
