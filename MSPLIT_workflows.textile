@@ -4,7 +4,7 @@ The msplit workflow is relatively simple it has the following six steps:
    *action: createDecoyLib
    *input: specLibs = a directory of all input spectral libraries 
    *output: concatLibs = a directory of spectral libraries with decoys appended at the end
-
+   
   # Merge spectral libraries into one combined spectral library
     *action: mergeLib
     *input: a directory of spectral library
