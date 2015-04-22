@@ -31,8 +31,7 @@ The msplit workflow is relatively simple it has the following six steps:
     * output: Filtered results 
 
 2) MSPLIT - DIA
-MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for quantifiation.
-
+MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for quantifiation. <br>
   1. Merge multiple spectral library into a single combined library
    * action: mergeLib
    * input: speclibs = the directory contain all spectral libraries
