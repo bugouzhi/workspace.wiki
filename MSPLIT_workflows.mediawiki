@@ -15,7 +15,7 @@ The msplit workflow is relatively simple it has the following six steps:
   input: the combined spectral library
   output: indexed library file
  
- 4: Search query spectra against library
+  4: Search query spectra against library
    action: msplit
    input: spec - query spectra;  params - the parameter files; indexLib - the indexed spectral library;
    output: MsplitOut - search results
@@ -55,6 +55,8 @@ MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for
       input: MsplitOut - the search result output from SWATHMSPLIT
       output: filteredResult - the filtered search result after enforcing certain FDR
   
-   5. Produce quantification for identified proteins.  
-      action 
+   5. Produce quantification for identified proteins.  MSPLIT-DIA will generate quantifiaiton information in the form of spectral count for SAINTInput.  It will also generates input assay libraries for targeted tools (e.g. PeakView)
+      action - SWATHWQuant
+      input: filtered result - filtered results from MSPLIT-DIA
+      output: quantExport - a folder for output files for quantification; depending on which export options is turn on, the output files for different export
    
