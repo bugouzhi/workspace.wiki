@@ -1,7 +1,7 @@
 MixDB guide
 MixDB is a database search tool to search for mixture spectra.  It is similar to M-SPLIT, but rather than searching a spectral library it search a sequence database.  Therefore many of the codes are based on those from M-SPLIT and extending to "Theoretical Spectrum" for peptide sequences. It is in the project folder MixDB.  Note that this folder contains many packages from MSGFDB but for development reasons and for most purposes of using MixDB you can ignore them.  We mainly just use the sequences and suffixtree packages for MixDB.    
 
-Important aspects
+Important classes:
 1) Generating theoretical spectrum 
    The key difference between library search and database search is that in the former we compare spectrum to spectrum and in the latter we match a peptide sequence to a spectrum.  MixDB uses the same overall framework as M-SPLIT, and view database search as using TheoreticalSpectrum of a peptide to do the search instead of observed spectra in the library.  Therefore the first step in MixDB is to generate TheoreticalSpectrum for peptides. Below we outline the important classes for this:
 * Peptide
@@ -16,7 +16,8 @@ They are in the package mixdb.
 
 
 2) Scoring peptide to spectrum
-  In addition to generate Theoretical spectrum, the most important part of a database search tool is a scoring function that score a peptide-spectrum-matches (PSMs).  Since in our framework a peptide is first transformed into a theoretical spectrum, the scoring function in MixDB compare TheoreticalSpectrum to Spectrum Matches. In general the framework for scoring is done by a SpectrumComparator which as the name suggest compare two spectrum.  One can plugin different kind of Comparator to handle different type of searches (e.g a similarity base comparator for matching two real spectra and another comparator that compare peptide to spectrum, or a "mixture spectrum" comparator that has the knowledge of two peptide co-fragmenting in the spectrum and score two peptides against an observed spectrum). 
+  In addition to generate Theoretical spectrum, the most important part of a database search tool is a scoring function that score a peptide-spectrum-matches (PSMs).  Since in our framework a peptide is first transformed into a theoretical spectrum, the scoring function in MixDB compare TheoreticalSpectrum to Spectrum Matches. In general the framework for scoring is done by a SpectrumComparator which as the name suggest compare two spectrum.  One can plugin different kind of Comparators to handle different type of searches (e.g a similarity base comparator for matching two real spectra and another comparator that compare peptide to spectrum, or a "mixture spectrum" comparator that has the knowledge of two peptide co-fragmenting in the spectrum and score two peptides against an observed spectrum). 
+
 In general the comparator between a theoretical spectrum and a real spectrum has two components:
 
 i) a peak scorer that scores a therotical fragment ion to observed peaks. A peak scorer is usually name a ScoreLearner, because it also usually learn from a set of training data, the probabilistic scoring models. 
@@ -25,7 +26,13 @@ i) a peak scorer that scores a therotical fragment ion to observed peaks. A peak
 
 * RankBasedScoreLearner  - the same kind of scoring function as used in msgfdb.  This peakscorer learn a probabilistic model that Prob( rank | ion type).  It models the intensity  of peaks using peak rank and learned a model for each ion type
 
-* MixturePeakScoreLearner - this scorer extends the model to mixture spectru.  It contain two models one for scoring peaks for high-abundance peptides and another for scoring peaks from the low abundance peptides
+* MixturePeakScoreLearner - this scorer extends the model to mixture spectra.  It contain two models one for scoring peaks for high-abundance peptides and another for scoring peaks from the low abundance peptides
+
+-Retraining scoring function:
+  -There are essentially two steps one need to do to create a new scoring functions
+   a) Defining the possible ions type of the fragments.  This can be done by modifying the file in $JarPath/resources/IonMod.txt, where $JarPath is where you put the Jar files or the java project folder.  This file simply contain the mapping between ion types and mass offsets.  The ion-type is specified as a string that label the ion type and mass offset is used to calculate the mass of the ion from the peptide fragment mass. Once all the ions types are defined in this file. During construction of a theoretical spectrum, the possible ion types are specified as two arrays of Iontype (one for prefix and one for suffix ions) to the TheoreticalSpectrum class.  (e.g. String[]{"b"}  String[]{"y"} tells the TheoreticalSpectrum to generate theoretical spectrum using only b/y ions.
+ 
+ b) Learning the scoring function. One needs a set of annotated mgf files as training data and pass this annotated mgf to one of the peakscore learner described above to generate the statistics of matching theoretical fragment ions to observed peaks.  Once the scoring models is learned, one can write the model out into a binary file using java Objectoutputstream. Then the scoring model can be read in from the same file using loadComparator methods during search. 
 
  ii) The second component to scoring function is a spectrum/peptide scorer that combine the score for each peak into a total score for a peptides-spectrum-match
 
