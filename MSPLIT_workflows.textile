@@ -48,7 +48,7 @@ MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for
      input: specs = query spectra; params = parameters; mergedLib = the combined spectral library file;
      output: MsplitOut = the search result output
   
- 4. Filter the search result using a TDA approach and enforcing a FDR
+  4. Filter the search result using a TDA approach and enforcing a FDR
       action: SWATHMSPLITFIlter
       input: MsplitOut = the search result output from SWATHMSPLIT
       output: filteredResult = the filtered search result after enforcing certain FDR
