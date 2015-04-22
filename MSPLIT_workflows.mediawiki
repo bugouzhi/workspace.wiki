@@ -34,17 +34,18 @@ The msplit workflow is relatively simple it has the following six steps:
 
 2) MSPLIT - DIA
 MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for quantifiation.
-   1. Merge multiple spectral library into a single combined library
+
+  1. Merge multiple spectral library into a single combined library
    action: mergeLib
    input: speclibs = the directory contain all spectral libraries
    output: mergedLib = a combined mgf for all the spectral libraries
-
-   2. Merge fasta files into a combined fasta files 
+ 
+  2. Merge fasta files into a combined fasta files 
    action: mergeSequence
    input: seqdb = a directory contain fasta files
    output: mergedSequence = merged fata file
-    
-   3. Search query spectra against the spectral library
+ 
+  3. Search query spectra against the spectral library
      action: SWATHMSPLIT
      input: specs = query spectra; params = parameters; mergedLib = the combined spectral library file;
      output: MsplitOut = the search result output
