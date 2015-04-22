@@ -43,9 +43,9 @@ MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for
    For MSPLIT-DIA, a fasta file contain the proteome where the data is from is needed, since 
    for subsequent steps we need to map the identified peptides to their parent proteins and 
    determined whether the mapping is unique or not.
-     action: mergeSequence
-     input: seqdb = a directory contain fasta files
-     output: mergedSequence = merged fata file
+   action: mergeSequence
+   input: seqdb = a directory contain fasta files
+   output: mergedSequence = merged fata file
     
    3. Search query spectra against the spectral library
      action: SWATHMSPLIT
