@@ -9,12 +9,12 @@ The msplit workflow is relatively simple it has the following six steps:
   action: mergeLib
   input: a directory of spectral library
   output: a combined spectral library
- 
+
   3: Index spectral library by parentmass
   action: indexLib
   input: the combined spectral library
   output: indexed library file
-
+  
   4: Search query spectra against library
    action: msplit
    input: spec - query spectra;  params - the parameter files; indexLib - the indexed spectral library;
