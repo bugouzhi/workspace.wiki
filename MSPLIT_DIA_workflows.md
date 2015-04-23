@@ -14,7 +14,7 @@ MSPLIT-DIA workflow contains five steps:
    * input: 
        ** seqdb: a directory contain all input fasta files
    * output:
-       ** mergedSequence =  a merged fata file
+       ** mergedSequence: a merged fata file
  
   3. Search query spectra against the spectral library using msplit-dia
     * action-name: SWATHMSPLIT
@@ -36,7 +36,7 @@ MSPLIT-DIA workflow contains five steps:
   5. Export quantification results for identified peptides/proteins.  <br>
    MSPLIT-DIA generates quantification results in the form of spectral count for identified proteins in the format that is recognizable by SAINT.  It will also generates input assay libraries for targeted quantification tools (e.g. PeakView)
     * action-name: SWATHWQuant
-    * input:
-           ** filteredResult: the FDR-filtered results from MSPLIT-DIA
+    * input: 
+          ** filteredResult: the FDR-filtered results from MSPLIT-DIA
     * output: 
-           ** quantExport: a folder that contains the export files; depending on which options are turn on protein spectral count results or input assays libraries for targeted tools will be generated
+          ** quantExport: a folder that contains the export files; depending on which options are turn on protein spectral count results or input assays libraries for targeted tools will be generated
