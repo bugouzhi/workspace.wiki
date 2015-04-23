@@ -22,9 +22,13 @@ See below for a description of how to encode SNP in a fasta sequence.
 II. From the list of identified proteins from MSGFDB in the first pass. Extract all the SNP varaints of this set of identified peptides.
     * action-name: get_snp_sequence
     * input: 
+      ** modaInputDB: a fasta file contains the identified proteins sequence from MSGFDB search result
+      ** snpSequence: a fasta file contains all the SNP variants for all sequences
+    * output:
+      **subset_snpSequence: a fasta file containing only snp variants for the identified protein sequence
 
 
-Fasta database with SNP varaints
+_*Fasta database with SNP varaints*_
 For the sequence database with SNPs we used the format created by Sujun from Haixu Tang's lab.  It is a relative simple addition to the fasta file.  For each protein sequence in the database, all is possible SNPs are extracted from dbSNP.  Then a entry is created for every SNP and its 40 surrounding amino acids.  The header for this SNP entry will have protein name as the original protein sequence and added annotation that starts with "dbSNP" tag. Below is an example of a protein sequence and its SNP varaints:
 
 <pre><code>
