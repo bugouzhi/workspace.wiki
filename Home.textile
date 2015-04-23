@@ -21,5 +21,5 @@ There are also various other tools that does not really fall into the category o
 *_Workflows_*:
 The above tools (or a combination with other tools) are implemented as ProteoSafe workflows on ccms.  The workflows are stored in the ccms_workflows project folder details of the workflow can be found below:
 * "MSPLIT":https://github.com/bugouzhi/workspace/wiki/MSPLIT_workflows and "MSPLIT-DIA workflow":https://github.com/bugouzhi/workspace/wiki/MSPLIT_DIA_workflows
-* "MixDB and MixGF":https://github.com/bugouzhi/workspace/wiki/MixDB_MixGF_workflows workflows
-* "Specialize and MXDB":https://github.com/bugouzhi/workspace/wiki/Specialize_MXDB_workflows workflows
+* "MixDB and MixGF":https://github.com/bugouzhi/workspace/wiki/MixDB-MixGF-workflows workflows
+* "Specialize and MXDB":https://github.com/bugouzhi/workspace/wiki/Specialize-MXDB-workflows workflows
