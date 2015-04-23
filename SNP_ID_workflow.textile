@@ -1,5 +1,5 @@
 <pre><code></code></pre>SNP ID
-This workflow identified peptides with single-nucleotide-polymorphism (SNP).  It extends the MSPLIT_MSGFDB_MODa_2PASS workflows, please see details of that workflow.  Below we briefly outline the steps of the original two pass workflow and the extension we added.  The original two-pass workflow work by searching the data using three tool, each searching a larger search space, identified spectra from one tool is removed from consideration for the other tools.  The overall flow for identification goes like this (in parrellel it also builds a spectral network of the clustered spectra): <br>
+This workflow identified peptides with single-nucleotide-polymorphism (SNP).  It extends the MSPLIT_MSGFDB_MODa_2PASS workflows, please refer to documentation of that workflow for details of how it works.  Below we briefly outline the steps in the original two pass workflow and the extension we added.  The original two-pass workflow operates by searching the data using three tools, each searching a progressively larger search space. Identified spectra from one tool is removed from further consideration for the other tools to ensure proper calculation of FDR and ensure a smaller search space for the tools to optimize performance.  The overall flow for peptide identification goes like below (in parallel it also builds a spectral network of the clustered spectra): <br>
 
 MSCluster &rarr; MSPLIT Search &rarr; MSGFDB Search &rarr; MODa search (against only identified proteins) &rarr; Spectral count and various summary statistics
 
@@ -8,6 +8,21 @@ To identify peptides with SNP we follow the similar two-pass search procedure to
 MSCluster &rarr; MSPLIT Search &rarr; MSGFDB Search (against all sequences without SNP) &rarr; MSGFDB Search (against identified sequences and with SNP) &rarr; MODa search (against only identified protein sequences with no SNP) &rarr; Spectral count and summary statistics.
 
 Below we describe in more detials the nodes we add on top of the original two-pass workflow:
+
+I. Splitting sequence database into SNP and non-SNP sequences. <br>
+See below for a description of how to encode SNP in a fasta sequence.
+  * action-name: splitSequences
+  * input:
+     ** mergedSequence: a combined file contains all the input proteins sequence
+  * output:
+     ** normalSequence: a file containing only protein sequences without any SNP
+     ** snpSequence: a file containing only protein sequences with SNP (as defined by their header see below for details)
+
+
+II. From the list of identified proteins from MSGFDB in the first pass. Extract all the SNP varaints of this set of identified peptides.
+    * action-name: get_snp_sequence
+    * input: 
+
 
 Fasta database with SNP varaints
 For the sequence database with SNPs we used the format created by Sujun from Haixu Tang's lab.  It is a relative simple addition to the fasta file.  For each protein sequence in the database, all is possible SNPs are extracted from dbSNP.  Then a entry is created for every SNP and its 40 surrounding amino acids.  The header for this SNP entry will have protein name as the original protein sequence and added annotation that starts with "dbSNP" tag. Below is an example of a protein sequence and its SNP varaints:
@@ -22,5 +37,3 @@ VQSDPQRAFFAVLAAARLSIWYSRPSVLIVTYKEPAKSSTHFGSYKQAEWRPDSTMIAVSTANGYILFFHITSTRGDKYL
 </code></pre>
 
 Therefore in order to use this workflow to search for SNP, please format the database sequences as described.
-
-* Splitting seqeuences database into SNP and non-SNP sequence. <br>
