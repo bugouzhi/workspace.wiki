@@ -1,6 +1,5 @@
 2) MSPLIT - DIA
 MSPLIT-DIA workflow contains five steps:
-
   1. Merge multiple spectral library into a single combined library
    * action-name: mergeLib
    * input: 
