@@ -10,7 +10,7 @@ MSCluster &rarr; MSPLIT Search &rarr; MSGFDB Search (against all sequences witho
 Below we describe in more detials the nodes we add upon the original two-pass workflow:
 
 Fasta database with SNP varaints
-For the sequence database with SNPs we now used the format created by Sujun from Haixu Tang's lab.  It is a relative simple addition to the fasta file.  For each protein sequence in the database, all is possible SNPs are extracted from dbSNP.  Then a entry is created for every SNP and its 40 surrounding amino acids.  The header for this SNP entry will have protein name as the original protein sequence and added annotation that starts with "-dbSNP-" tag. Below is an example of a protein sequence and its SNP varaints:
+For the sequence database with SNPs we now used the format created by Sujun from Haixu Tang's lab.  It is a relative simple addition to the fasta file.  For each protein sequence in the database, all is possible SNPs are extracted from dbSNP.  Then a entry is created for every SNP and its 40 surrounding amino acids.  The header for this SNP entry will have protein name as the original protein sequence and added annotation that starts with "\-dbSNP\-" tag. Below is an example of a protein sequence and its SNP varaints:
 
 <pre><code>
 >NP_001129392.2
