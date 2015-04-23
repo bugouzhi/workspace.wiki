@@ -1,4 +1,4 @@
-<pre><code></code></pre>SNP ID
+*SNP identification*
 This workflow identified peptides with single-nucleotide-polymorphism (SNP).  It extends the MSPLIT_MSGFDB_MODa_2PASS workflows, please refer to documentation of that workflow for details of how it works.  Below we briefly outline the steps in the original two pass workflow and the extension we added.  The original two-pass workflow operates by searching the data using three tools, each searching a progressively larger search space. Identified spectra from one tool is removed from further consideration for the other tools to ensure proper calculation of FDR and ensure a smaller search space for the tools to optimize performance.  The overall flow for peptide identification goes like below (in parallel it also builds a spectral network of the clustered spectra): <br>
 
 MSCluster &rarr; MSPLIT Search &rarr; MSGFDB Search &rarr; MODa search (against only identified proteins) &rarr; Spectral count and various summary statistics
