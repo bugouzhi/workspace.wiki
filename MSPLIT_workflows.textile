@@ -9,7 +9,8 @@ The msplit workflow consist of six steps:
   
   2. Merge spectral libraries into one combined spectral library
     * action: mergeLib
-    * input: a directory of spectral library
+    * input: 
+       a directory of spectral library
     * output: a combined spectral library
   
   3. Index spectral library by parentmass
