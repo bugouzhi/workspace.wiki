@@ -3,4 +3,6 @@ This workflow identified peptides with single-nucleotide-polymorphism (SNP).  It
 
 MSCluster --> MSPLIT Search --> MSGFDB Search --> MODa search (against only identified proteins) --> Spectral count and various summary statistics
 
-Here 
+To identify peptides with SNP we follow the similar two-pass search procedure to reduce search space: by first identify a set of proteins and then only consider the SNP mutations on this subset of identified proteins.  The overall flow goes like follow:
+
+MSCluster --> MSPLIT Search --> MSGFDB Search (against all sequences without SNP) --> MSGFDB Search (against identified sequences and with SNP) --> MODa search (against only identified proteins sequence) --> Spectral count and summary statistics
