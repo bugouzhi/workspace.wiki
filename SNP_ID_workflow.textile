@@ -7,7 +7,7 @@ To identify peptides with SNP we follow the similar two-pass search procedure to
 
 MSCluster &rarr; MSPLIT Search &rarr; MSGFDB Search (against all sequences without SNP) &rarr; MSGFDB Search (against identified sequences and with SNP) &rarr; MODa search (against only identified protein sequences with no SNP) &rarr; Spectral count and summary statistics.
 
-Below we describe in more detials the nodes we add on top of the original two-pass workflow:
+Below we describe additional nodes we add on top of the original two-pass workflow:
 
 I. Splitting sequence database into SNP and non-SNP sequences. <br>
 See below for a description of how to encode SNP in a fasta sequence.
