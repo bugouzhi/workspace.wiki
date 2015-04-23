@@ -18,5 +18,5 @@ This repository contain several tools to analyze MS/MS spectra. In general the r
 
 There are also various other tools that does not really fall into the category of the six major tools mentioned above.  We will briefly described them here.
 
-Workflows:
+*_Workflows_*:
 The above tools (or a combination with other tools) are implemented as ProteoSafe workflows on ccms.  The workflows are stored in the workflows project folder details of the workflow can be found here.
