@@ -36,7 +36,7 @@ MSPLIT-DIA workflow contains five steps:
   5. Export quantification results for identified peptides/proteins.  <br>
    MSPLIT-DIA generates quantification results in the form of spectral count for identified proteins in the format that is recognizable by SAINT.  It will also generates input assay libraries for targeted quantification tools (e.g. PeakView)
     * action-name: SWATHWQuant
-    *  input:
+    * input:
            ** filteredResult: the FDR-filtered results from MSPLIT-DIA
-    *  output: 
+    * output: 
            ** quantExport: a folder that contains the export files; depending on which options are turn on protein spectral count results or input assays libraries for targeted tools will be generated
