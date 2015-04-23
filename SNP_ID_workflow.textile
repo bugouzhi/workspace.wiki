@@ -5,4 +5,4 @@ MSCluster &rarr; MSPLIT Search &rarr; MSGFDB Search &rarr; MODa search (against 
 
 To identify peptides with SNP we follow the similar two-pass search procedure to reduce search space: by first identify a set of proteins and then only consider the SNP mutations on this subset of identified proteins.  The overall flow goes like follow:
 
-MSCluster &rarr; MSPLIT Search &rarr; MSGFDB Search (against all sequences without SNP) &rarr; MSGFDB Search (against identified sequences and with SNP) &rarr; MODa search (against only identified proteins sequence) &rarr; Spectral count and summary statistics
+MSCluster &rarr; MSPLIT Search &rarr; MSGFDB Search (against all sequences without SNP) &rarr; MSGFDB Search (against identified sequences and with SNP) &rarr; MODa search (against only identified protein sequences with no SNP) &rarr; Spectral count and summary statistics
