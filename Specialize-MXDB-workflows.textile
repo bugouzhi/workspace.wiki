@@ -90,14 +90,15 @@ The steps below follow the same steps as the MXDB workflow above please, except 
 
 12.  Filter the results by enforcing FDR using TDA
 
-13.  Grouping cross-linked IDs and unlinked IDs based on the peptides.  
+13.  Grouping cross-linked IDs and unlinked IDs based on the peptides sequence.  From the first-pass search we identified a set of unlinked petpides and from the second-pass search we identified a set of linked-peptides (where each ID has two peptide IDs).  We group together unlinked petpide IDs that has the same sequence as either one of the peptide sequence in a linked peptide ID.  These groups of IDs are interesting to look at because they provide confirmatory evidence that the peptides IDs are correct (e.g if the cross-linked peptides present, you might also see its unlinked forms and/or the form with the dead-end linkers).  They are also interesting because their fragmentation patterns might be correlated, so can be used to manually evaluate whether the IDs are valid or not.
+  
   * action-name: groupIDs
   * input:
-      ** filteredResult:
-      ** finalResult:
-      ** params:
+      ** filteredResult: a file contains the FDR-filtered results from MXDB searches from the second pass
+      ** finalResult: a file contains the FDR-filtered results from MSGFDB searches from the first pass 
+      ** params: the xml parameter file from workflow
   * output: 
-      ** groupedResult
+      ** groupedResult: a file containing both the linked and unlinked search results and a additional column of group number.  The group number groups related unlinked IDs and linked IDs together.
 
   
     
