@@ -3,35 +3,47 @@ The msplit workflow consist of six steps:
   1. Generate decoy spectral libraries from input libraries
     * action name: createDecoyLib
     * input: 
-         ** specLibs = a directory of input spectral libraries 
+         ** specLibs: a directory of input spectral libraries 
     * output: 
-          ** concatLibs = a directory of spectral libraries with decoys appended at the end
+          ** concatLibs: a directory of the spectral libraries with decoys appended at the end
   
-  2. Merge spectral libraries into one combined spectral library
-    * action: mergeLib
+  2. Merge spectral libraries into one combined spectral library file
+    * action-name: mergeLib
     * input: 
-       a directory of spectral library
-    * output: a combined spectral library
+        ** concatLibs: a directory of spectral libraries
+    * output: 
+        ** mergedLib: a combined mgf file that contain all spectral libraries
   
   3. Index spectral library by parentmass
-    * action: indexLib
-    * input: the combined spectral library
-    * output: indexed library file
+    * action-name: indexLib
+    * input: 
+        ** mergedLib - a mgf file for the combined spectral library
+    * output:
+        ** indexedLib - an indexed file that contain a table with library spectra indexed by parentmass
    
-  4. Search query spectra against library
-    * action: msplit
-    * input: spec = query spectra;  params = the parameter files; indexLib = the indexed spectral library;
-    * output: MsplitOut = search results
+  4. Search query spectra against spectral library
+    * action-name: msplit
+    * input: 
+         ** spec: a directory contains query spectra
+         ** params: the parameter file from workflow
+         ** indexLib: the indexed spectral library file
+    * output: 
+         ** MsplitOut: a file contains msplit search results
 
-  5. Perform SVM classification of matches from search
-    * action: MSPLITFilter
-    * input: search result from msplit
-    * output: search result with svm scores added
+  5. Perform SVM classification on matches from msplit search
+    * action-name: MSPLITFilter
+    * input: 
+         **MsplitOut: search result from msplit
+    * output: 
+         ** Search result with additional columns of svm-score added
 
-  6. FDR filter using TDA
-    * action: filterResult
-    * input: msplit results after SVM classification
-    * output: Filtered results 
+  6. Filter search results using TDA
+    * action-name: MSPLITFilter
+    * input: 
+         ** MsplitOut: msplit results after SVM classification
+         ** params: the parameter files from workflow
+    * output: 
+         ** Filtered results after enforcing a specified FDR 
 
 2) MSPLIT - DIA
 MSPLIT-DIA workflow is similar to MSPLIT workflow with some additional nodes for quantifiation. <br>
