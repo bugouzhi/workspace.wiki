@@ -53,7 +53,7 @@ Specialize and MXDB workflows are essentially equivalent, but except in the sear
 
 
 *ii) MXDB two-pass workflow*  <br>
-     This workflow do a two-pass search on the data.  In the first pass it looks for regular unlinked peptides or peptides with dead-end/dangle linkers.  This search is against all proteins in the input sequence database.  Then from the set of identified peptides, a set of proteins present in the samples is inferred.  In the second pass MXDB is used to search query spectra against the set of identified proteins to look for cross-linked peptides.
+     This workflow does a two-pass search on the data.  In the first pass it looks for regular unlinked peptides or peptides with dead-end/dangle/loop linkers.  This searches against all proteins sequence in the input database.  Then from the set of identified peptides, a set of proteins presented were inferred.  In the second pass MXDB searches against  *ONLY* the set of identified proteins to look for cross-linked peptides.
 
 First-pass: for the first pass search, please see msgfdb workflow for complete detail of the workflow. We briefly outline the steps here and provide details on the steps that are unique to this workflow
 
