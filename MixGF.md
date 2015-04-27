@@ -9,9 +9,7 @@ This converted a raw spectrum to likelihood score based version of the spectrum 
 This class operates on the PRMSpectrum and compute three spectral probability (i.e. single, joint and conditional probabilities) that evaluate the statistical significance of peptide/peptide spectrum matches using a dynamic programming approaches.
 
 
-3) MXGFe
-This class extends the original mixgf models by adding edge scores which further improve the scoring function by awarding consecutive b/y ions in the match and also take into account of mass accuracy in the model
-
-
+3a) MXGFe
+This class extends the original mixgf models by adding edge scores which further extends the scoring function by awarding consecutive b/y ions in the match and also take into account of mass accuracy in the model.  The actual implementation of the scoring is in the class AccurateMassPRM.  
 
 
